@@ -11,3 +11,4 @@ test-results
 src/generated
 supabase/.temp
 *.log
+dist-e2e

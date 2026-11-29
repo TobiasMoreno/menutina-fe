@@ -14,8 +14,11 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm preview --port 4173 --strictPort',
+    // Build con .env.e2e (sin secretos) y salida separada del build de despliegue.
+    command:
+      'pnpm exec vite build --mode e2e --outDir dist-e2e && pnpm exec vite preview --outDir dist-e2e --port 4173 --strictPort --host 127.0.0.1',
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: false,
+    timeout: 120_000,
   },
 });

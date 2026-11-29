@@ -15,9 +15,17 @@ export function Welcome() {
           <p>
             Almuerzos, cenas y una lista de compras pensados para tu semana.
           </p>
-          <Link className={buttonVariants()} to="/beta">
-            Conocer la beta <ArrowUpRight size={18} aria-hidden />
-          </Link>
+          <div className="actions">
+            <Link className={buttonVariants()} to="/ingresar">
+              Ingresar
+            </Link>
+            <Link
+              className={buttonVariants({ variant: 'secondary' })}
+              to="/beta"
+            >
+              Conocer la beta <ArrowUpRight size={18} aria-hidden />
+            </Link>
+          </div>
         </section>
         <figure className="cover-art">
           <img

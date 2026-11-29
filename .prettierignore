@@ -10,3 +10,4 @@ test-results
 playwright-report
 prisma/migrations
 supabase/.temp
+dist-e2e

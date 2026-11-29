@@ -17,9 +17,12 @@ export function Beta() {
       </Link>
       <h1>Beta privada</h1>
       <p>
-        Estamos preparando Menutina. Cuando abramos la beta, vas a poder
-        ingresar con Google si recibiste una invitación.
+        Menutina está en beta privada por invitación. Si recibiste una, ingresá
+        con la misma cuenta de Google.
       </p>
+      <Link className="button button-primary" to="/ingresar">
+        Ingresar con Google
+      </Link>
       <section className="connection">
         <h2>Conexión al servicio</h2>
         <p role="status">

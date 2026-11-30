@@ -9,7 +9,28 @@ import { RequireMember } from './features/account/member';
 import { AccountPage } from './features/account/account-page';
 import { OnboardingPage, PreferencesPage } from './features/preferences/pages';
 import { GoalsPage } from './features/nutrition/goals-page';
-import { AppLayout } from './layouts/app-layout';
+import { AppLayout, AppNotices, OfflineLayout } from './layouts/app-layout';
+import { MenuPage, PlanPage } from './features/planning/pages';
+import { ShoppingPage } from './features/shopping/pages';
+import { OfflinePage } from './features/offline/pages';
+import {
+  AdminSubscriptionsPage,
+  SubscriptionPage,
+} from './features/subscriptions/pages';
+import {
+  EditRecipePage,
+  NewRecipePage,
+  RecipeDetailPage,
+  RecipeVersionPage,
+  RecipesPage,
+} from './features/recipes/pages';
+import {
+  EditorialDetailPage,
+  EditorialDraftPage,
+  EditorialListPage,
+  EditorialNewPage,
+  RequireAdmin,
+} from './features/editorial/pages';
 
 const titles: [RegExp, string][] = [
   [/^\/$/, 'Tu menú, tu rutina'],
@@ -23,6 +44,21 @@ const titles: [RegExp, string][] = [
   [/^\/app\/perfil\/preferencias$/, 'Preferencias'],
   [/^\/app\/perfil\/nutricion$/, 'Objetivos nutricionales'],
   [/^\/app\/perfil\/cuenta$/, 'Cuenta y datos'],
+  [/^\/app\/perfil\/plan$/, 'Tu plan'],
+  [/^\/app\/sin-conexion$/, 'Sin conexión'],
+  [/^\/app\/admin\/planes$/, 'Planes asignados'],
+  [/^\/app\/menu$/, 'Menú'],
+  [/^\/app\/menu\/[^/]+$/, 'Propuesta de menú'],
+  [/^\/app\/compras$/, 'Compras'],
+  [/^\/app\/recetas$/, 'Recetas'],
+  [/^\/app\/recetas\/nueva$/, 'Nueva receta'],
+  [/^\/app\/recetas\/[^/]+\/editar$/, 'Editar receta'],
+  [/^\/app\/recetas\/[^/]+\/versiones\/\d+$/, 'Versión anterior'],
+  [/^\/app\/recetas\/[^/]+$/, 'Receta'],
+  [/^\/app\/admin\/recetas$/, 'Catálogo editorial'],
+  [/^\/app\/admin\/recetas\/nueva$/, 'Cargar receta'],
+  [/^\/app\/admin\/recetas\/[^/]+\/editar$/, 'Nueva versión editorial'],
+  [/^\/app\/admin\/recetas\/[^/]+$/, 'Revisión editorial'],
 ];
 
 function PublicLayout() {
@@ -38,6 +74,7 @@ function PublicLayout() {
         </Link>
         <span className="edition">Beta privada</span>
       </header>
+      <AppNotices offlineLink={false} />
       <Outlet />
     </div>
   );
@@ -78,6 +115,9 @@ export function App() {
           }
         />
       </Route>
+      <Route element={<OfflineLayout />}>
+        <Route path="/app/sin-conexion" element={<OfflinePage />} />
+      </Route>
       <Route path="/app" element={<RequireMember />}>
         <Route element={<AppLayout />}>
           <Route index element={<AppHome />} />
@@ -86,6 +126,25 @@ export function App() {
           <Route path="perfil/preferencias" element={<PreferencesPage />} />
           <Route path="perfil/nutricion" element={<GoalsPage />} />
           <Route path="perfil/cuenta" element={<AccountPage />} />
+          <Route path="perfil/plan" element={<SubscriptionPage />} />
+          <Route path="menu" element={<MenuPage />} />
+          <Route path="menu/:id" element={<PlanPage />} />
+          <Route path="compras" element={<ShoppingPage />} />
+          <Route path="recetas" element={<RecipesPage />} />
+          <Route path="recetas/nueva" element={<NewRecipePage />} />
+          <Route path="recetas/:id" element={<RecipeDetailPage />} />
+          <Route path="recetas/:id/editar" element={<EditRecipePage />} />
+          <Route
+            path="recetas/:id/versiones/:version"
+            element={<RecipeVersionPage />}
+          />
+          <Route path="admin" element={<RequireAdmin />}>
+            <Route path="recetas" element={<EditorialListPage />} />
+            <Route path="recetas/nueva" element={<EditorialNewPage />} />
+            <Route path="recetas/:id" element={<EditorialDetailPage />} />
+            <Route path="recetas/:id/editar" element={<EditorialDraftPage />} />
+            <Route path="planes" element={<AdminSubscriptionsPage />} />
+          </Route>
         </Route>
       </Route>
     </Routes>

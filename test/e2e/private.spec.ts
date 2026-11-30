@@ -71,9 +71,26 @@ async function mockApi(page: Page) {
         );
       case 'GET /ingredients':
         return route.fulfill(
-          json(200, [
-            { id: 'morron-rojo', name: 'Morrón rojo', available: true },
-          ]),
+          json(200, {
+            items: [
+              {
+                id: 'morron-rojo',
+                name: 'Morrón rojo',
+                form: 'FRESH',
+                shoppingCategory: 'verduleria',
+                perishability: 'PERISHABLE',
+                available: true,
+                aliases: ['Pimiento rojo'],
+                evidence: {
+                  allergens: [],
+                  dietClass: 'VEGAN',
+                  complete: true,
+                  gaps: [],
+                },
+              },
+            ],
+            nextCursor: null,
+          }),
         );
       case 'PUT /me/preferences': {
         state.saved = request.postDataJSON();
@@ -100,6 +117,80 @@ async function mockApi(page: Page) {
   });
   return state;
 }
+// Sesión vencida: el access token ya no sirve y supabase-js debe renovarlo antes de llamar a la API.
+const expiredSession = {
+  ...session,
+  access_token: 'e2e-expired-token',
+  expires_at: Math.floor(Date.now() / 1000) - 60,
+};
+async function storeSession(page: Page, value: unknown) {
+  await page.goto('/');
+  await page.evaluate(([key, json]) => localStorage.setItem(key, json), [
+    storageKey,
+    JSON.stringify(value),
+  ] as const);
+}
+const authKeys = (page: Page) =>
+  page.evaluate(() =>
+    Object.keys(localStorage).filter((k) => k.startsWith('sb-')),
+  );
+
+test('una sesión vencida se renueva antes de llamar a la API', async ({
+  page,
+}) => {
+  await mockApi(page);
+  const refreshes: unknown[] = [];
+  await page.route('**/auth/v1/token?grant_type=refresh_token', (route) => {
+    refreshes.push(route.request().postDataJSON());
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        ...session,
+        refresh_token: 'e2e-refresh-token-2',
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+      }),
+    });
+  });
+  await storeSession(page, expiredSession);
+  await page.goto('/app');
+  // La API simulada sólo acepta el token renovado: llegar al onboarding prueba el bearer nuevo.
+  await expect(
+    page.getByRole('heading', { name: 'Configurá tu hogar' }),
+  ).toBeVisible();
+  expect(refreshes[0]).toEqual({ refresh_token: 'e2e-refresh-token' });
+  const stored = await page.evaluate(
+    (key) => JSON.parse(localStorage.getItem(key) ?? '{}') as unknown,
+    storageKey,
+  );
+  expect(stored).toMatchObject({
+    access_token: 'e2e-access-token',
+    refresh_token: 'e2e-refresh-token-2',
+  });
+});
+
+test('si la renovación se rechaza, vuelve a ingresar sin datos locales', async ({
+  page,
+}) => {
+  await mockApi(page);
+  await page.route('**/auth/v1/token?grant_type=refresh_token', (route) =>
+    route.fulfill({
+      status: 400,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        code: 400,
+        error_code: 'refresh_token_not_found',
+        msg: 'Invalid Refresh Token: Refresh Token Not Found',
+      }),
+    }),
+  );
+  await storeSession(page, expiredSession);
+  await page.goto('/app/perfil');
+  await expect(page).toHaveURL(/\/ingresar\?volver=%2Fapp%2Fperfil$/);
+  await expect(page.getByRole('heading', { name: 'Ingresar' })).toBeVisible();
+  expect(await authKeys(page)).toEqual([]);
+});
+
 const fitsViewport = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 

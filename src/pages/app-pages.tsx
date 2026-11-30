@@ -2,6 +2,10 @@ import { useEffect } from 'react';
 import { Link, useLocation, useOutletContext } from 'react-router';
 import { useSession } from '@/features/auth/session';
 import {
+  BadgeCheck,
+  BookOpen,
+  CalendarDays,
+  CloudDownload,
   ChevronRight,
   ClipboardList,
   Salad,
@@ -11,6 +15,8 @@ import {
 import { Status } from '@/components/ui/status';
 import { buttonVariants } from '@/components/ui/button';
 import type { Profile } from '@/features/account/member';
+import { useActivePlan } from '@/features/planning/queries';
+import { itemState, localToday, slotLabels } from '@/features/planning/model';
 
 export function AppHome() {
   const profile = useOutletContext<Profile>();
@@ -37,22 +43,65 @@ export function AppHome() {
           </Link>
         </section>
       ) : (
-        <section className="card stack" aria-labelledby="home-next">
-          <h2 id="home-next">Tu menú semanal</h2>
-          <p className="hint">
-            Tu hogar ya está configurado. La generación de menús y la lista de
-            compras se habilitan en las próximas etapas de la beta.
-          </p>
-          {!profile.hasNutritionGoals && (
-            <Link className="row-link" to="/app/perfil/nutricion">
-              <Salad size={20} aria-hidden />
-              <span>Sumar objetivos nutricionales (opcional)</span>
+        <>
+          <TodayMeals />
+          <section className="card stack" aria-labelledby="home-next">
+            <h2 id="home-next">Planificá</h2>
+            <p className="hint">
+              Generá una propuesta de almuerzos y cenas y activala. Después
+              revisá la lista de compras.
+            </p>
+            <Link className={buttonVariants()} to="/app/menu">
+              Generar menú <ChevronRight size={18} aria-hidden />
+            </Link>
+            <Link className="row-link" to="/app/recetas">
+              <BookOpen size={20} aria-hidden />
+              <span>Ver recetas</span>
               <ChevronRight size={18} aria-hidden />
             </Link>
-          )}
-        </section>
+            {!profile.hasNutritionGoals && (
+              <Link className="row-link" to="/app/perfil/nutricion">
+                <Salad size={20} aria-hidden />
+                <span>Sumar objetivos nutricionales (opcional)</span>
+                <ChevronRight size={18} aria-hidden />
+              </Link>
+            )}
+          </section>
+        </>
       )}
     </main>
+  );
+}
+
+/** Comidas de hoy del menú activo; nada si no hay menú o no incluye hoy. */
+function TodayMeals() {
+  const active = useActivePlan();
+  const today = localToday();
+  const items = active.data?.items.filter((i) => i.date === today) ?? [];
+  if (!active.data || items.length === 0) return null;
+  return (
+    <section className="card stack" aria-labelledby="home-today">
+      <h2 id="home-today">Hoy</h2>
+      <ul className="plan-slots">
+        {items.map((item) => (
+          <li key={item.id}>
+            <span className="eyebrow">{slotLabels[item.slot]}</span>
+            {item.status === 'PLANNED' && item.recipe ? (
+              <Link to={'/app/recetas/' + item.recipe.recipeId}>
+                {item.recipe.title}
+              </Link>
+            ) : (
+              <span className="hint">{itemState(item).label}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <Link className="row-link" to={'/app/menu/' + active.data.id}>
+        <CalendarDays size={20} aria-hidden />
+        <span>Ver el menú completo</span>
+        <ChevronRight size={18} aria-hidden />
+      </Link>
+    </section>
   );
 }
 
@@ -70,6 +119,18 @@ export function ProfilePage() {
       icon: Salad,
       title: 'Objetivos nutricionales',
       detail: profile.hasNutritionGoals ? 'Configurados' : 'Opcional',
+    },
+    {
+      to: '/app/perfil/plan',
+      icon: BadgeCheck,
+      title: 'Tu plan',
+      detail: 'Comparar Free y Premium y simular un cambio',
+    },
+    {
+      to: '/app/sin-conexion',
+      icon: CloudDownload,
+      title: 'Usar sin conexión',
+      detail: 'Descargar el menú, las compras y sus recetas',
     },
     {
       to: '/app/perfil/cuenta',
@@ -96,9 +157,27 @@ export function ProfilePage() {
         ))}
       </ul>
       {profile.role === 'ADMIN' && (
-        <p className="hint">
-          <ShieldCheck size={16} aria-hidden /> Tenés rol de administración.
-        </p>
+        <section className="stack" aria-labelledby="administracion">
+          <h2 id="administracion" className="subheading">
+            <ShieldCheck size={16} aria-hidden /> Administración
+          </h2>
+          <Link className="row-link" to="/app/admin/recetas">
+            <BookOpen size={22} aria-hidden />
+            <span>
+              <strong>Catálogo editorial</strong>
+              <small>Cargar, revisar y publicar recetas</small>
+            </span>
+            <ChevronRight size={18} aria-hidden />
+          </Link>
+          <Link className="row-link" to="/app/admin/planes">
+            <BadgeCheck size={22} aria-hidden />
+            <span>
+              <strong>Planes asignados</strong>
+              <small>Asignar Free o Premium con auditoría</small>
+            </span>
+            <ChevronRight size={18} aria-hidden />
+          </Link>
+        </section>
       )}
     </main>
   );

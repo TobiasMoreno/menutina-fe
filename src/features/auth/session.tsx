@@ -11,6 +11,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@/lib/supabase';
+import { purgeOffline } from '@/features/offline/store';
 
 const RETURN_KEY = 'menutina:return-to';
 export type SessionState =
@@ -41,6 +42,23 @@ export function takeReturnTo(): string {
   }
   return safeReturn(value);
 }
+/**
+ * Titular de la sesión guardada aunque su token no se haya podido renovar (por ejemplo,
+ * sin conexión). Cerrar sesión borra esta clave junto con la descarga.
+ */
+export function storedUserId(): string | null {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!/^sb-.+-auth-token$/.test(key)) continue;
+      const value: unknown = JSON.parse(localStorage.getItem(key) ?? 'null');
+      const id = (value as { user?: { id?: unknown } } | null)?.user?.id;
+      if (typeof id === 'string') return id;
+    }
+  } catch {
+    // Almacenamiento bloqueado o dañado: no hay titular local.
+  }
+  return null;
+}
 /** Elimina datos privados del dispositivo: caché, retorno y claves de sesión. */
 function purgeLocal() {
   try {
@@ -57,7 +75,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>(
     supabase ? { status: 'loading' } : { status: 'unconfigured' },
   );
-  const current = useRef<string | null>(null);
+  // undefined: todavía no se evaluó ninguna sesión, así la primera siempre se procesa.
+  const current = useRef<string | null | undefined>(undefined);
   useEffect(() => {
     if (!supabase) return;
     const apply = (session: Session | null) => {
@@ -67,6 +86,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         void queryClient.cancelQueries();
         queryClient.clear();
         current.current = userId;
+        // La descarga sin conexión de otra cuenta se borra antes de mostrar nada.
+        if (userId) void purgeOffline(userId);
+        else if (!storedUserId()) void purgeOffline();
       }
       setState(
         userId ? { status: 'signed-in', userId } : { status: 'signed-out' },
@@ -99,6 +121,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       await supabase?.auth.signOut({ scope: 'local' });
     } finally {
       purgeLocal();
+      await purgeOffline();
       current.current = null;
       setState(
         supabase ? { status: 'signed-out' } : { status: 'unconfigured' },

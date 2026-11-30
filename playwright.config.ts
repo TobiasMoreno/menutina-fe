@@ -5,6 +5,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4173',
     channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+    // Las pruebas simulan la API con rutas; el service worker se prueba aparte (pwa.spec.ts).
+    serviceWorkers: 'block',
   },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },

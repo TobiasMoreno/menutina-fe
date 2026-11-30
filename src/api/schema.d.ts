@@ -213,6 +213,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shopping-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CatalogController_categories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/ingredients": {
         parameters: {
             query?: never;
@@ -220,7 +236,617 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["CatalogController_ingredients"];
+        /** Buscar alimentos disponibles por nombre, alias, forma o rubro */
+        get: operations["IngredientsController_search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/ingredients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar alimentos, incluidos los no disponibles */
+        get: operations["AdminIngredientsController_list"];
+        put?: never;
+        /**
+         * Crear un alimento
+         * @description Auditado. 409 INGREDIENT_EXISTS si el ID ya existe.
+         */
+        post: operations["AdminIngredientsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/ingredients/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminIngredientsController_get"];
+        /**
+         * Reemplazar el documento editorial de un alimento
+         * @description Auditado. 409 REVISION_CONFLICT si la revisión cambió.
+         */
+        put: operations["AdminIngredientsController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/ingredients/{id}/composition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ficha de composición y factores del alimento */
+        get: operations["AdminIngredientsController_composition"];
+        /**
+         * Reemplazar la ficha de composición
+         * @description Cada valor y factor exige fuente. Sube la revisión del alimento y se audita. 409 REVISION_CONFLICT si la revisión cambió.
+         */
+        put: operations["AdminIngredientsController_saveComposition"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Listar recetas propias, del catálogo publicado o favoritas
+         * @description Sólo versiones accesibles: la visibilidad se filtra antes de paginar.
+         */
+        get: operations["RecipesController_list"];
+        put?: never;
+        /**
+         * Crear una receta privada
+         * @description Valida grupo e ingredientes disponibles por ID. 422 UNKNOWN_REFERENCE o UNAVAILABLE_INGREDIENT.
+         */
+        post: operations["RecipesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recipes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ver la versión accesible de una receta
+         * @description Una receta ajena o borrada responde 404.
+         */
+        get: operations["RecipesController_get"];
+        /**
+         * Editar una receta propia creando una versión nueva
+         * @description Envía el documento completo. Las versiones anteriores no cambian. 409 VERSION_CONFLICT si expectedVersion no es la vigente.
+         */
+        put: operations["RecipesController_update"];
+        post?: never;
+        /**
+         * Borrar una receta propia
+         * @description La retira de futuras selecciones y conserva sus versiones para planes del titular.
+         */
+        delete: operations["RecipesController_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recipes/{id}/versions/{version}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Consultar una versión anterior de una receta propia */
+        get: operations["RecipesController_version"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/favorites/{recipeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Marcar como favorita
+         * @description Idempotente. 404 si la receta no es accesible.
+         */
+        put: operations["FavoritesController_add"];
+        post?: never;
+        /**
+         * Quitar de favoritas
+         * @description Idempotente.
+         */
+        delete: operations["FavoritesController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar recetas de catálogo por estado */
+        get: operations["AdminRecipesController_list"];
+        put?: never;
+        /**
+         * Cargar manualmente una receta de catálogo
+         * @description Crea la versión 1 en borrador. Auditado.
+         */
+        post: operations["AdminRecipesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/recipes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminRecipesController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/recipes/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Editar creando un borrador nuevo
+         * @description Las versiones existentes no cambian. La versión en curso queda archivada como reemplazada. 409 VERSION_CONFLICT si expectedVersion no es la última.
+         */
+        post: operations["AdminRecipesController_addDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/recipes/{id}/versions/{version}/transitions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Enviar, aprobar, rechazar, publicar o archivar una versión
+         * @description Aprobar y publicar exigen evidencia completa (422 RECIPE_INCOMPLETE). Publicar archiva la publicada anterior. 409 STATUS_CONFLICT si el estado cambió. Auditado.
+         */
+        post: operations["AdminRecipesController_transition"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/recipe-images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Subir una imagen editorial
+         * @description Valida el tipo real (JPEG, PNG o WebP), 400 a 6000 px por lado y hasta 5 MB. Se guarda re-codificada en WebP sin metadatos. Auditado.
+         */
+        post: operations["AdminRecipeImagesController_upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/recipe-images/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Descargar la imagen de una versión publicada
+         * @description Administración accede también a borradores.
+         */
+        get: operations["RecipeImagesController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Historial de planes propios, del más reciente */
+        get: operations["PlanningController_list"];
+        put?: never;
+        /**
+         * Generar una propuesta de menú
+         * @description Aplica las restricciones antes de puntuar y nunca las relaja: los turnos sin receta apta quedan como UNFILLED con motivo. Idempotente por Idempotency-Key: la misma solicitud devuelve el plan previo; otra con la misma clave responde 409 IDEMPOTENCY_CONFLICT. 409 REVISION_CONFLICT si cambiaron las preferencias.
+         */
+        post: operations["PlanningController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/active": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Menú activo
+         * @description 404 NO_ACTIVE_PLAN si todavía no hay uno.
+         */
+        get: operations["PlanningController_active"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plan con compatibilidad evaluada contra las restricciones actuales */
+        get: operations["PlanningController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Activar una propuesta y archivar el menú activo anterior
+         * @description Exige el ID del activo visto (409 ACTIVE_PLAN_CHANGED). 422 EMPTY_PLAN, INCOMPATIBLE_ITEMS, PARTIAL_CONFIRMATION_REQUIRED o PLAN_NOT_PROPOSED.
+         */
+        post: operations["PlanningController_activate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Copiar un plan desde otra fecha
+         * @description Crea una propuesta independiente revalidada con las restricciones actuales: lo incompatible queda UNFILLED con motivo INCOMPATIBLE. Idempotente por Idempotency-Key.
+         */
+        post: operations["PlanningController_duplicate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/items/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cantidades escaladas a las porciones de la comida y su aporte */
+        get: operations["PlanningController_item"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Ajustar porciones, eliminar, comer afuera, restaurar o elegir receta
+         * @description Exige expectedRevision (409 PLAN_REVISION_CONFLICT). Una receta elegida o restaurada se valida contra las restricciones actuales (422 INCOMPATIBLE_RECIPE) y debe ser accesible (422 RECIPE_NOT_AVAILABLE). Un plan archivado no se edita (422 PLAN_NOT_EDITABLE).
+         */
+        patch: operations["PlanningController_patchItem"];
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/swap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Intercambiar dos turnos (también sirve para mover) */
+        post: operations["PlanningController_swap"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/items/{itemId}/alternatives": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hasta tres recetas distintas, accesibles y compatibles para el turno */
+        get: operations["PlanningController_alternatives"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/shopping-list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lista de compras proyectada desde las comidas que computan
+         * @description Suma por alimento, unidad de compra y estado; nunca mezcla unidades ni estados. Fuera de casa, eliminadas e incompatibles no suman.
+         */
+        get: operations["ShoppingController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/shopping-list/text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Texto para compartir por WhatsApp, desde la misma proyección */
+        get: operations["ShoppingController_text"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/shopping-list/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** PDF de la lista, con las mismas categorías y cantidades (AC-015) */
+        get: operations["ShoppingController_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meal-plans/{id}/purchases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Registrar cantidades compradas
+         * @description Fija el total comprado por clave (no suma). Sin semana, reparte en orden cronológico. Sólo el menú activo (422 PLAN_NOT_ACTIVE).
+         */
+        put: operations["ShoppingController_purchases"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/subscriptions/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Planes para comparar, en su versión vigente */
+        get: operations["SubscriptionsController_plans"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SubscriptionsController_mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/subscription/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Simular un cambio de plan
+         * @description Sin cobro. Sólo planes públicos. Un plan asignado por administración devuelve 409 ASSIGNED_BY_ADMIN. Repetir el mismo plan no escribe.
+         */
+        post: operations["SubscriptionsController_simulate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Asignaciones vigentes, de la más reciente */
+        get: operations["AdminSubscriptionsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/subscriptions/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminSubscriptionsController_get"];
+        /**
+         * Asignar un plan público o volver a Free
+         * @description Auditado. No modifica roles ni invitaciones.
+         */
+        put: operations["AdminSubscriptionsController_assign"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/offline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Descargar el menú activo para leerlo sin conexión
+         * @description Sólo lectura: turnos, lista de compras del menú completo y recetas usadas. No incluye preferencias, alergias ni metas. 404 NO_ACTIVE_PLAN sin menú activo.
+         */
+        get: operations["OfflineController_snapshot"];
         put?: never;
         post?: never;
         delete?: never;
@@ -423,10 +1049,824 @@ export interface components {
             code: string;
             label: string;
         };
+        /** @enum {string} */
+        IngredientForm: "FRESH" | "FROZEN" | "CANNED" | "DRY" | "FLOUR" | "PROCESSED";
+        /** @enum {string} */
+        Perishability: "PERISHABLE" | "SHELF_STABLE";
+        /**
+         * @description UNKNOWN: alimento inexistente. UNREVIEWED: cobertura sin revisar. CYCLE: composición circular.
+         * @enum {string}
+         */
+        EvidenceGapKind: "UNKNOWN" | "UNREVIEWED" | "CYCLE";
+        GapDto: {
+            /** @description UNKNOWN: alimento inexistente. UNREVIEWED: cobertura sin revisar. CYCLE: composición circular. */
+            kind: components["schemas"]["EvidenceGapKind"];
+            ingredientIds: string[];
+        };
+        EvidenceDto: {
+            /** @description Alérgenos propios y heredados de toda la composición. Con evidencia incompleta pueden faltar. */
+            allergens: string[];
+            /** @description Alimentación más restrictiva que acepta la combinación. null si la evidencia es incompleta. */
+            dietClass: components["schemas"]["Diet"] | null;
+            /** @description Sólo una evidencia completa permite afirmar ausencia de alérgenos. */
+            complete: boolean;
+            gaps: components["schemas"]["GapDto"][];
+        };
         IngredientDto: {
             id: string;
             name: string;
+            form: components["schemas"]["IngredientForm"];
+            /** @description Código del rubro de compra. */
+            shoppingCategory: string;
+            perishability: components["schemas"]["Perishability"];
             available: boolean;
+            aliases: string[];
+            evidence: components["schemas"]["EvidenceDto"];
+        };
+        IngredientPageDto: {
+            items: components["schemas"]["IngredientDto"][];
+            /** @description Cursor opaco de la página siguiente. */
+            nextCursor: string | null;
+        };
+        AdminIngredientDto: {
+            id: string;
+            name: string;
+            form: components["schemas"]["IngredientForm"];
+            /** @description Código del rubro de compra. */
+            shoppingCategory: string;
+            perishability: components["schemas"]["Perishability"];
+            available: boolean;
+            aliases: string[];
+            evidence: components["schemas"]["EvidenceDto"];
+            source: string;
+            /** @description Alérgenos propios. */
+            ownAllergens: string[];
+            components: string[];
+            /** @description Clase propia, sin contar componentes. */
+            ownDietClass: components["schemas"]["Diet"] | null;
+            /** Format: date-time */
+            coverageReviewedAt: string | null;
+            revision: number;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AdminIngredientPageDto: {
+            items: components["schemas"]["AdminIngredientDto"][];
+            nextCursor: string | null;
+        };
+        CreateIngredientDto: {
+            name: string;
+            form: components["schemas"]["IngredientForm"];
+            shoppingCategory: string;
+            perishability: components["schemas"]["Perishability"];
+            available: boolean;
+            /** @description Procedencia del registro editorial. */
+            source: string;
+            aliases: string[];
+            /** @description Alérgenos propios; los de componentes se heredan. */
+            allergens: string[];
+            components: string[];
+            /** @description Alimentación más restrictiva que acepta el alimento por sí mismo. */
+            dietClass: components["schemas"]["Diet"] | null;
+            /** @description Declara revisados alérgenos propios, clase de alimentación y componentes. Sin revisión la evidencia es incompleta. */
+            coverageReviewed: boolean;
+            id: string;
+        };
+        UpdateIngredientDto: {
+            name: string;
+            form: components["schemas"]["IngredientForm"];
+            shoppingCategory: string;
+            perishability: components["schemas"]["Perishability"];
+            available: boolean;
+            /** @description Procedencia del registro editorial. */
+            source: string;
+            aliases: string[];
+            /** @description Alérgenos propios; los de componentes se heredan. */
+            allergens: string[];
+            components: string[];
+            /** @description Alimentación más restrictiva que acepta el alimento por sí mismo. */
+            dietClass: components["schemas"]["Diet"] | null;
+            /** @description Declara revisados alérgenos propios, clase de alimentación y componentes. Sin revisión la evidencia es incompleta. */
+            coverageReviewed: boolean;
+            expectedRevision: number;
+        };
+        /** @enum {string} */
+        Nutrient: "KCAL" | "PROTEIN" | "CARBS" | "FAT";
+        /** @enum {string} */
+        FoodState: "RAW" | "COOKED";
+        NutrientValueDto: {
+            nutrient: components["schemas"]["Nutrient"];
+            state: components["schemas"]["FoodState"];
+            /**
+             * @description Por 100 g de porción comestible en el estado indicado: kcal o gramos. Decimal como texto, hasta 4 decimales.
+             * @example 360.5
+             */
+            per100g: string;
+            /** @description Fuente identificable: tabla, registro, edición y fecha. */
+            source: string;
+        };
+        /**
+         * @description DENSITY g/ml y UNIT_WEIGHT g por unidad en un estado; EDIBLE_FRACTION en crudo (≤1); YIELD de crudo a cocido.
+         * @enum {string}
+         */
+        FactorKind: "DENSITY" | "UNIT_WEIGHT" | "EDIBLE_FRACTION" | "YIELD";
+        FactorDto: {
+            /** @description DENSITY g/ml y UNIT_WEIGHT g por unidad en un estado; EDIBLE_FRACTION en crudo (≤1); YIELD de crudo a cocido. */
+            kind: components["schemas"]["FactorKind"];
+            fromState: components["schemas"]["FoodState"];
+            toState: components["schemas"]["FoodState"];
+            /** @example 2.5 */
+            value: string;
+            source: string;
+        };
+        CompositionDto: {
+            nutrients: components["schemas"]["NutrientValueDto"][];
+            factors: components["schemas"]["FactorDto"][];
+            revision: number;
+        };
+        SaveCompositionDto: {
+            nutrients: components["schemas"]["NutrientValueDto"][];
+            factors: components["schemas"]["FactorDto"][];
+            expectedRevision: number;
+        };
+        /** @enum {string} */
+        RecipeVisibility: "PRIVATE" | "CATALOG";
+        RecipeSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            visibility: components["schemas"]["RecipeVisibility"];
+            favorite: boolean;
+            version: number;
+            title: string;
+            group: string;
+            servings: number;
+            tags: string[];
+            evidence: components["schemas"]["EvidenceDto"];
+        };
+        RecipePageDto: {
+            items: components["schemas"]["RecipeSummaryDto"][];
+            nextCursor: string | null;
+        };
+        /** @enum {string} */
+        MeasureUnit: "G" | "KG" | "ML" | "L" | "UNIT";
+        RecipeLineInputDto: {
+            ingredientId: string;
+            /**
+             * @description Decimal positivo como texto, hasta 6 decimales.
+             * @example 250
+             */
+            quantity: string;
+            unit: components["schemas"]["MeasureUnit"];
+            state: components["schemas"]["FoodState"];
+            note?: string | null;
+        };
+        RecipeInputDto: {
+            title: string;
+            description: string;
+            steps: string[];
+            /** @description Porciones originales de la receta. */
+            servings: number;
+            /** @description Grupo editorial principal. */
+            group: string;
+            tags: string[];
+            lines: components["schemas"]["RecipeLineInputDto"][];
+        };
+        /** @enum {string} */
+        RecipeOrigin: "USER" | "EDITORIAL";
+        RecipeLineDto: {
+            ingredientId: string;
+            ingredientName: string;
+            /** @description Disponibilidad actual del alimento. */
+            available: boolean;
+            /** @example 250 */
+            quantity: string;
+            unit: components["schemas"]["MeasureUnit"];
+            state: components["schemas"]["FoodState"];
+            note: string | null;
+        };
+        RecipeVersionDto: {
+            version: number;
+            title: string;
+            description: string;
+            steps: string[];
+            servings: number;
+            group: string;
+            tags: string[];
+            /** Format: date-time */
+            createdAt: string;
+            /**
+             * Format: uuid
+             * @description Imagen editorial: GET /recipe-images/{id}.
+             */
+            imageId: string | null;
+            lines: components["schemas"]["RecipeLineDto"][];
+        };
+        /** @enum {string} */
+        MissingReason: "NO_VALUE" | "NO_DENSITY" | "NO_UNIT_WEIGHT" | "NO_YIELD" | "NO_EDIBLE_FRACTION";
+        MissingDto: {
+            ingredientId: string;
+            reason: components["schemas"]["MissingReason"];
+        };
+        NutrientTotalDto: {
+            /** @description Total de la receta como decimal exacto. null si falta algún dato: nunca se asume cero. */
+            total: string | null;
+            perServing: string | null;
+            missing: components["schemas"]["MissingDto"][];
+        };
+        NutritionDto: {
+            /** @description kcal */
+            kcal: components["schemas"]["NutrientTotalDto"];
+            /** @description g */
+            protein: components["schemas"]["NutrientTotalDto"];
+            /** @description g */
+            carbs: components["schemas"]["NutrientTotalDto"];
+            /** @description g */
+            fat: components["schemas"]["NutrientTotalDto"];
+        };
+        EvaluationDto: {
+            evidence: components["schemas"]["EvidenceDto"];
+            nutrition: components["schemas"]["NutritionDto"];
+            /** @description Alimentos no disponibles: la versión no es elegible. */
+            unavailable: string[];
+        };
+        RecipeDetailDto: {
+            /** Format: uuid */
+            id: string;
+            visibility: components["schemas"]["RecipeVisibility"];
+            origin: components["schemas"]["RecipeOrigin"];
+            /** @description La persona es la titular. */
+            owned: boolean;
+            favorite: boolean;
+            /** @description Versiones consultables por la titular. */
+            history: number[];
+            version: components["schemas"]["RecipeVersionDto"];
+            evaluation: components["schemas"]["EvaluationDto"];
+        };
+        UpdateRecipeDto: {
+            title: string;
+            description: string;
+            steps: string[];
+            /** @description Porciones originales de la receta. */
+            servings: number;
+            /** @description Grupo editorial principal. */
+            group: string;
+            tags: string[];
+            lines: components["schemas"]["RecipeLineInputDto"][];
+            /** @description Versión vigente vista al editar. */
+            expectedVersion: number;
+        };
+        VersionDetailDto: {
+            version: components["schemas"]["RecipeVersionDto"];
+            evaluation: components["schemas"]["EvaluationDto"];
+        };
+        /** @enum {string} */
+        RecipeStatus: "DRAFT" | "PENDING_REVIEW" | "APPROVED" | "PUBLISHED" | "ARCHIVED";
+        EditorialSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            group: string;
+            latestVersion: number;
+            latestStatus: components["schemas"]["RecipeStatus"];
+            publishedVersion: number | null;
+        };
+        EditorialPageDto: {
+            items: components["schemas"]["EditorialSummaryDto"][];
+            nextCursor: string | null;
+        };
+        EditorialRecipeInputDto: {
+            title: string;
+            description: string;
+            steps: string[];
+            /** @description Porciones originales de la receta. */
+            servings: number;
+            /** @description Grupo editorial principal. */
+            group: string;
+            tags: string[];
+            lines: components["schemas"]["RecipeLineInputDto"][];
+            /**
+             * Format: uuid
+             * @description Imagen subida previamente. Forma parte de la versión.
+             */
+            imageId?: string | null;
+        };
+        EditorialEventDto: {
+            fromStatus: components["schemas"]["RecipeStatus"] | null;
+            toStatus: components["schemas"]["RecipeStatus"];
+            reason: string | null;
+            /** Format: uuid */
+            actorId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        EditorialVersionDto: {
+            version: number;
+            status: components["schemas"]["RecipeStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uuid */
+            imageId: string | null;
+            events: components["schemas"]["EditorialEventDto"][];
+        };
+        EditorialRecipeDto: {
+            /** Format: uuid */
+            id: string;
+            publishedVersion: number | null;
+            versions: components["schemas"]["EditorialVersionDto"][];
+            /** @description Última versión. */
+            latest: components["schemas"]["RecipeVersionDto"];
+            evaluation: components["schemas"]["EvaluationDto"];
+        };
+        NewDraftDto: {
+            title: string;
+            description: string;
+            steps: string[];
+            /** @description Porciones originales de la receta. */
+            servings: number;
+            /** @description Grupo editorial principal. */
+            group: string;
+            tags: string[];
+            lines: components["schemas"]["RecipeLineInputDto"][];
+            /**
+             * Format: uuid
+             * @description Imagen subida previamente. Forma parte de la versión.
+             */
+            imageId?: string | null;
+            /** @description Última versión vista. */
+            expectedVersion: number;
+        };
+        /** @enum {string} */
+        EditorialAction: "SUBMIT" | "APPROVE" | "REJECT" | "PUBLISH" | "ARCHIVE";
+        TransitionDto: {
+            action: components["schemas"]["EditorialAction"];
+            /** @description Obligatorio para rechazar. */
+            reason?: string | null;
+        };
+        /** @enum {string} */
+        ImageLicense: "OWN" | "GENERATED" | "LICENSED";
+        RecipeImageDto: {
+            /** Format: uuid */
+            id: string;
+            width: number;
+            height: number;
+            bytes: number;
+            license: components["schemas"]["ImageLicense"];
+            credit: string;
+        };
+        CreatePlanDto: {
+            /**
+             * Format: date
+             * @example 2027-03-01
+             */
+            startDate: string;
+            /** @enum {number} */
+            days: 7 | 14 | 30;
+            /** @description Porciones por comida. Por defecto, las personas del hogar. */
+            people?: number;
+            /** @description Revisión de preferencias vista. 409 si cambió. */
+            preferencesRevision: number;
+            /** @description Semilla de desempate. Por defecto se deriva de la clave de idempotencia. */
+            seed?: number;
+        };
+        /** @enum {string} */
+        MealPlanStatus: "PROPOSED" | "ACTIVE" | "ARCHIVED";
+        PlanWeightsDto: {
+            taste: number;
+            nutrition: number;
+            shopping: number;
+        };
+        ExclusionReasonsDto: {
+            UNAVAILABLE_INGREDIENT?: number;
+            INCOMPLETE_RECIPE?: number;
+            INSUFFICIENT_EVIDENCE?: number;
+            REJECTED_INGREDIENT?: number;
+            ALLERGEN?: number;
+            DIET?: number;
+        };
+        ExclusionsDto: {
+            candidates: number;
+            eligible: number;
+            reasons: components["schemas"]["ExclusionReasonsDto"];
+        };
+        CountsDto: {
+            planned: number;
+            unfilled: number;
+            removed: number;
+            away: number;
+            /** @description Planificadas incompatibles con las restricciones actuales. */
+            incompatible: number;
+        };
+        NutrientValuesDto: {
+            KCAL: string | null;
+            PROTEIN: string | null;
+            CARBS: string | null;
+            FAT: string | null;
+        };
+        DayTotalDto: {
+            /** Format: date */
+            date: string;
+            /** @description Comidas que computan. */
+            meals: number;
+            /** @description Aporte por persona del día. null si alguna comida tiene el dato desconocido. */
+            totals: components["schemas"]["NutrientValuesDto"];
+        };
+        /** @enum {string} */
+        MealSlot: "LUNCH" | "DINNER";
+        /**
+         * @description PLANNED vigente, UNFILLED sin asignar, REMOVED eliminada, AWAY fuera de casa. Sólo una PLANNED compatible computa.
+         * @enum {string}
+         */
+        MealItemStatus: "PLANNED" | "UNFILLED" | "REMOVED" | "AWAY";
+        PlanRecipeDto: {
+            /** Format: uuid */
+            recipeId: string;
+            /** Format: uuid */
+            versionId: string;
+            version: number;
+            title: string;
+            group: string;
+        };
+        /**
+         * @description NO_ELIGIBLE_RECIPES, REPEAT_INTERVAL o INCOMPATIBLE (al duplicar con restricciones nuevas).
+         * @enum {string}
+         */
+        UnfilledReason: "NO_ELIGIBLE_RECIPES" | "REPEAT_INTERVAL" | "INCOMPATIBLE";
+        DeviationsDto: {
+            KCAL?: string | null;
+            PROTEIN?: string | null;
+            CARBS?: string | null;
+            FAT?: string | null;
+        };
+        ItemScoreDto: {
+            /** @description Gustos y variedad, de 0 a 1. */
+            taste: number;
+            /** @description Nutrición de 0 a 1; null sin objetivos. */
+            nutrition: number | null;
+            /** @description Compras de 0 a 1. */
+            shopping: number;
+            total: number;
+            /** @description Aporte por porción menos objetivo del turno, exacto. null si el aporte es desconocido. */
+            deviations: components["schemas"]["DeviationsDto"];
+            unknown: string[];
+        };
+        /** @enum {string} */
+        ExclusionReason: "UNAVAILABLE_INGREDIENT" | "INCOMPLETE_RECIPE" | "INSUFFICIENT_EVIDENCE" | "REJECTED_INGREDIENT" | "ALLERGEN" | "DIET";
+        PlanItemDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            date: string;
+            slot: components["schemas"]["MealSlot"];
+            /** @description PLANNED vigente, UNFILLED sin asignar, REMOVED eliminada, AWAY fuera de casa. Sólo una PLANNED compatible computa. */
+            status: components["schemas"]["MealItemStatus"];
+            recipe: components["schemas"]["PlanRecipeDto"] | null;
+            servings: number | null;
+            /** @description NO_ELIGIBLE_RECIPES, REPEAT_INTERVAL o INCOMPATIBLE (al duplicar con restricciones nuevas). */
+            reason: components["schemas"]["UnfilledReason"] | null;
+            score: components["schemas"]["ItemScoreDto"] | null;
+            /** @description Elegida por la persona. */
+            manual: boolean;
+            /** @description Compatibilidad con las restricciones actuales; null si no hay receta. */
+            compatible: boolean | null;
+            incompatibleReasons: components["schemas"]["ExclusionReason"][];
+            /** @description Aporte por porción; null si no hay receta. */
+            perServing: components["schemas"]["NutrientValuesDto"] | null;
+        };
+        PlanDto: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["MealPlanStatus"];
+            /** Format: date */
+            startDate: string;
+            days: number;
+            people: number;
+            preset: components["schemas"]["PlanningPreset"];
+            weights: components["schemas"]["PlanWeightsDto"];
+            seed: number;
+            algorithmVersion: string;
+            preferencesRevision: number;
+            restrictionsRevision: number;
+            /** @description Comidas asignadas al crear el plan. */
+            filledCount: number;
+            unfilledCount: number;
+            /** @description Revisión del plan para editar (expectedRevision). */
+            revision: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            activatedAt: string | null;
+            /** Format: date-time */
+            archivedAt: string | null;
+            /**
+             * Format: uuid
+             * @description Plan del que se copió.
+             */
+            sourcePlanId: string | null;
+            exclusions: components["schemas"]["ExclusionsDto"];
+            counts: components["schemas"]["CountsDto"];
+            dayTotals: components["schemas"]["DayTotalDto"][];
+            /** @description Las restricciones cambiaron desde que se creó el plan. */
+            restrictionsOutdated: boolean;
+            items: components["schemas"]["PlanItemDto"][];
+        };
+        PlanSummaryDto: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["MealPlanStatus"];
+            /** Format: date */
+            startDate: string;
+            days: number;
+            people: number;
+            preset: components["schemas"]["PlanningPreset"];
+            weights: components["schemas"]["PlanWeightsDto"];
+            seed: number;
+            algorithmVersion: string;
+            preferencesRevision: number;
+            restrictionsRevision: number;
+            /** @description Comidas asignadas al crear el plan. */
+            filledCount: number;
+            unfilledCount: number;
+            /** @description Revisión del plan para editar (expectedRevision). */
+            revision: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            activatedAt: string | null;
+            /** Format: date-time */
+            archivedAt: string | null;
+            /**
+             * Format: uuid
+             * @description Plan del que se copió.
+             */
+            sourcePlanId: string | null;
+        };
+        PlanPageDto: {
+            items: components["schemas"]["PlanSummaryDto"][];
+            nextCursor: string | null;
+        };
+        ActivatePlanDto: {
+            /**
+             * Format: uuid
+             * @description Plan activo que la persona vio y acepta reemplazar; null si no tenía. 409 ACTIVE_PLAN_CHANGED si no coincide.
+             */
+            expectedActivePlanId: string | null;
+            /** @description Confirma activar con turnos sin asignar. */
+            confirmPartial: boolean;
+        };
+        DuplicatePlanDto: {
+            /** Format: date */
+            startDate: string;
+            preferencesRevision: number;
+        };
+        PatchItemDto: {
+            expectedRevision: number;
+            servings?: number;
+            /**
+             * @description REMOVED: eliminar. AWAY: comer fuera de casa. PLANNED: restaurar la receta del turno.
+             * @enum {string}
+             */
+            status?: "PLANNED" | "REMOVED" | "AWAY";
+            /**
+             * Format: uuid
+             * @description Versión elegida: debe ser accesible y compatible.
+             */
+            recipeVersionId?: string;
+        };
+        SwapItemsDto: {
+            expectedRevision: number;
+            itemIds: string[];
+        };
+        ScaledLineDto: {
+            ingredientId: string;
+            name: string;
+            /** @description Cantidad escalada a las porciones de la comida. */
+            quantity: string;
+            unit: string;
+            state: string;
+        };
+        ItemNutrientDto: {
+            total: string | null;
+            perServing: string | null;
+        };
+        ItemNutritionDto: {
+            KCAL: components["schemas"]["ItemNutrientDto"];
+            PROTEIN: components["schemas"]["ItemNutrientDto"];
+            CARBS: components["schemas"]["ItemNutrientDto"];
+            FAT: components["schemas"]["ItemNutrientDto"];
+        };
+        PlanItemDetailDto: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["MealItemStatus"];
+            servings: number | null;
+            lines: components["schemas"]["ScaledLineDto"][];
+            nutrition: components["schemas"]["ItemNutritionDto"] | null;
+        };
+        AlternativeDto: {
+            /** Format: uuid */
+            versionId: string;
+            /** Format: uuid */
+            recipeId: string;
+            title: string;
+            group: string;
+            score: components["schemas"]["ItemScoreDto"];
+        };
+        ShoppingCategoryDto: {
+            code: string;
+            label: string;
+        };
+        ShoppingWeekDto: {
+            index: number;
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+        };
+        /** @enum {string} */
+        PurchaseUnit: "G" | "ML" | "UNIT";
+        ShoppingRowDto: {
+            ingredientId: string;
+            name: string;
+            unit: components["schemas"]["PurchaseUnit"];
+            state: components["schemas"]["FoodState"];
+            /** @description Semana; null si la fila consolida varias. */
+            week: number | null;
+            perishable: boolean;
+            /** @description Masa sin fracción comestible documentada: es la porción comestible, sin desperdicio. */
+            ediblePortionOnly: boolean;
+            /** @description Requerido en g, ml o unidades. */
+            required: string;
+            purchased: string;
+            /** @description Suma de max(0, requerido − comprado) en los tramos de semana y mes seleccionados. */
+            pending: string;
+            /** @description Requerido con unidad y coma decimal. */
+            requiredText: string;
+            purchasedText: string;
+            pendingText: string;
+        };
+        ShoppingSectionDto: {
+            category: string;
+            label: string;
+            rows: components["schemas"]["ShoppingRowDto"][];
+        };
+        ShoppingListDto: {
+            categories: components["schemas"]["ShoppingCategoryDto"][];
+            planRevision: number;
+            months: string[];
+            month: string | null;
+            /** Format: uuid */
+            planId: string;
+            /** @enum {string} */
+            planStatus: "PROPOSED" | "ACTIVE" | "ARCHIVED";
+            /** @enum {string} */
+            period: "week" | "month" | "plan";
+            week: number | null;
+            /** @enum {string} */
+            show: "pending" | "all";
+            weeks: components["schemas"]["ShoppingWeekDto"][];
+            title: string;
+            subtitle: string;
+            /** @description Por rubro. Con show=pending no se incluyen filas ya compradas por completo. */
+            sections: components["schemas"]["ShoppingSectionDto"][];
+        };
+        PurchaseEntryDto: {
+            ingredientId: string;
+            unit: components["schemas"]["PurchaseUnit"];
+            state: components["schemas"]["FoodState"];
+            /** @description Semana del menú; null reparte una cantidad consolidada en orden cronológico. */
+            week: number | null;
+            /** @description Limita la marca al mes calendario de esta vista. */
+            month?: string;
+            /** @description Total comprado que vio la persona antes de editar. */
+            expectedPurchased?: string;
+            /**
+             * @description Cantidad comprada total en g, ml o unidades (decimal como texto). 0 la borra.
+             * @example 1000
+             */
+            purchased: string;
+        };
+        SetPurchasesDto: {
+            expectedRevision?: number;
+            entries: components["schemas"]["PurchaseEntryDto"][];
+        };
+        EntitlementsDto: {
+            /** @description Días máximos de un menú. */
+            maxPlanDays: number;
+            /** @description Recetas propias vigentes. */
+            maxPrivateRecipes: number;
+            /** @description Copiar un menú a otra fecha. */
+            planCopies: boolean;
+        };
+        CommercialPlanDto: {
+            /** @example FREE */
+            code: string;
+            version: number;
+            name: string;
+            entitlements: components["schemas"]["EntitlementsDto"];
+        };
+        /** @enum {string} */
+        SubscriptionSource: "DEFAULT" | "SIMULATED" | "ADMIN";
+        BetaAccessDto: {
+            active: boolean;
+            /** Format: date-time */
+            until: string | null;
+        };
+        SubscriptionDto: {
+            plan: components["schemas"]["CommercialPlanDto"];
+            source: components["schemas"]["SubscriptionSource"];
+            /** Format: date-time */
+            since: string | null;
+            beta: components["schemas"]["BetaAccessDto"];
+            /** @enum {string} */
+            effectiveFrom: "PLAN" | "BETA";
+            /** @description Lo que la cuenta puede hacer hoy, con la beta incluida. */
+            effective: components["schemas"]["EntitlementsDto"];
+        };
+        SimulateDto: {
+            /** @example PREMIUM */
+            planCode: string;
+        };
+        SimulationDto: {
+            plan: components["schemas"]["CommercialPlanDto"];
+            source: components["schemas"]["SubscriptionSource"];
+            /** Format: date-time */
+            since: string | null;
+            beta: components["schemas"]["BetaAccessDto"];
+            /** @enum {string} */
+            effectiveFrom: "PLAN" | "BETA";
+            /** @description Lo que la cuenta puede hacer hoy, con la beta incluida. */
+            effective: components["schemas"]["EntitlementsDto"];
+            changed: boolean;
+        };
+        AssignmentDto: {
+            /** Format: uuid */
+            userId: string;
+            planCode: string;
+            planVersion: number;
+            /** @enum {string} */
+            source: "SIMULATED" | "ADMIN";
+            /** Format: uuid */
+            actorId: string | null;
+            /** Format: date-time */
+            startsAt: string;
+        };
+        AssignmentPageDto: {
+            items: components["schemas"]["AssignmentDto"][];
+            nextCursor: string | null;
+        };
+        AssignDto: {
+            /** @description Plan público. null devuelve la cuenta a Free. */
+            planCode: string | null;
+        };
+        OfflineItemDto: {
+            /** Format: date */
+            date: string;
+            slot: components["schemas"]["MealSlot"];
+            status: components["schemas"]["MealItemStatus"];
+            servings: number | null;
+            /** Format: uuid */
+            versionId: string | null;
+            title: string | null;
+            /** @description Compatibilidad al descargar. Sin conexión no se revalida. */
+            compatible: boolean | null;
+        };
+        OfflinePlanDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            startDate: string;
+            days: number;
+            people: number;
+            revision: number;
+            restrictionsOutdated: boolean;
+            items: components["schemas"]["OfflineItemDto"][];
+        };
+        OfflineLineDto: {
+            name: string;
+            /** @example 250 */
+            quantity: string;
+            unit: components["schemas"]["MeasureUnit"];
+            state: components["schemas"]["FoodState"];
+        };
+        OfflineRecipeDto: {
+            /** Format: uuid */
+            versionId: string;
+            title: string;
+            servings: number;
+            lines: components["schemas"]["OfflineLineDto"][];
+            steps: string[];
+        };
+        OfflineSnapshotDto: {
+            /** @enum {number} */
+            format: 1;
+            /** Format: uuid */
+            userId: string;
+            /** Format: date-time */
+            downloadedAt: string;
+            plan: components["schemas"]["OfflinePlanDto"];
+            /** @description Menú completo con lo comprado y lo pendiente. */
+            shopping: components["schemas"]["ShoppingListDto"];
+            recipes: components["schemas"]["OfflineRecipeDto"][];
         };
         ApiError: {
             /** @description Código estable. Ej.: NOT_ADMITTED, INVITATION_REQUIRED, REVISION_CONFLICT. */
@@ -2150,13 +3590,93 @@ export interface operations {
             };
         };
     };
-    CatalogController_ingredients: {
+    CatalogController_categories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CodeLabelDto"][];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    IngredientsController_search: {
         parameters: {
             query?: {
+                /** @description Coincide con nombre o alias, sin distinguir tildes. */
                 q?: string;
-                /** @description IDs separados por coma para resolver una selección. */
+                form?: components["schemas"]["IngredientForm"];
+                category?: string;
+                /** @description IDs separados por coma para resolver una selección guardada (hasta 300). Ignora los demás filtros e incluye no disponibles. */
                 ids?: string;
                 limit?: number;
+                cursor?: string;
             };
             header?: never;
             path?: never;
@@ -2171,7 +3691,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["IngredientDto"][];
+                    "application/json": components["schemas"]["IngredientPageDto"];
                 };
             };
             /** @description Solicitud inválida */
@@ -2183,6 +3703,4307 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminIngredientsController_list: {
+        parameters: {
+            query?: {
+                /** @description Coincide con nombre o alias, sin distinguir tildes. */
+                q?: string;
+                form?: components["schemas"]["IngredientForm"];
+                category?: string;
+                /** @description IDs separados por coma para resolver una selección guardada (hasta 300). Ignora los demás filtros e incluye no disponibles. */
+                ids?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminIngredientPageDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminIngredientsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIngredientDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminIngredientDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminIngredientsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminIngredientDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminIngredientsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateIngredientDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminIngredientDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Revisión desactualizada o estado incompatible */
+            409: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminIngredientsController_composition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompositionDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminIngredientsController_saveComposition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveCompositionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompositionDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Revisión desactualizada o estado incompatible */
+            409: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecipesController_list: {
+        parameters: {
+            query?: {
+                scope?: "mine" | "catalog" | "favorites";
+                q?: string;
+                group?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipePageDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecipesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipeInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipeDetailDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecipesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipeDetailDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecipesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipeDetailDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Revisión desactualizada o estado incompatible */
+            409: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecipesController_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecipesController_version: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VersionDetailDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    FavoritesController_add: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Revisión desactualizada o estado incompatible */
+            409: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    FavoritesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                recipeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminRecipesController_list: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["RecipeStatus"];
+                q?: string;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EditorialPageDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminRecipesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditorialRecipeInputDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EditorialRecipeDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminRecipesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EditorialRecipeDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminRecipesController_addDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewDraftDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EditorialRecipeDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminRecipesController_transition: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                version: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransitionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EditorialRecipeDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminRecipeImagesController_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                    /** @enum {string} */
+                    license: "OWN" | "GENERATED" | "LICENSED";
+                    credit: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipeImageDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    RecipeImagesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/webp": string;
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_list: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["MealPlanStatus"];
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanPageDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_create: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 8 a 100 caracteres [A-Za-z0-9_-]. */
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePlanDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_active: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDto"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_activate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ActivatePlanDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_duplicate: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 8 a 100 caracteres [A-Za-z0-9_-]. */
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DuplicatePlanDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_item: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanItemDetailDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_patchItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PatchItemDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_swap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SwapItemsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    PlanningController_alternatives: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlternativeDto"][];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ShoppingController_list: {
+        parameters: {
+            query?: {
+                /** @description Semana del menú, mes calendario o menú completo. Los perecederos se separan por semana. */
+                period?: "week" | "month" | "plan";
+                month?: string;
+                /** @description Código del rubro de compra. */
+                category?: string;
+                /** @description Semana del menú, desde 0. */
+                week?: number;
+                show?: "pending" | "all";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShoppingListDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ShoppingController_text: {
+        parameters: {
+            query?: {
+                /** @description Semana del menú, mes calendario o menú completo. Los perecederos se separan por semana. */
+                period?: "week" | "month" | "plan";
+                month?: string;
+                /** @description Código del rubro de compra. */
+                category?: string;
+                /** @description Semana del menú, desde 0. */
+                week?: number;
+                show?: "pending" | "all";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ShoppingController_pdf: {
+        parameters: {
+            query?: {
+                /** @description Semana del menú, mes calendario o menú completo. Los perecederos se separan por semana. */
+                period?: "week" | "month" | "plan";
+                month?: string;
+                /** @description Código del rubro de compra. */
+                category?: string;
+                /** @description Semana del menú, desde 0. */
+                week?: number;
+                show?: "pending" | "all";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    ShoppingController_purchases: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPurchasesDto"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Revisión desactualizada o estado incompatible */
+            409: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    SubscriptionsController_plans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommercialPlanDto"][];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    SubscriptionsController_mine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionDto"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    SubscriptionsController_simulate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimulateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SimulationDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminSubscriptionsController_list: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignmentPageDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminSubscriptionsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    AdminSubscriptionsController_assign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SimulationDto"];
+                };
+            };
+            /** @description Solicitud inválida */
+            400: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Identidad inválida */
+            401: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Sin admisión o permiso */
+            403: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Revisión desactualizada o estado incompatible */
+            409: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Cuerpo excesivo */
+            413: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Regla de negocio */
+            422: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Límite técnico */
+            429: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Error interno */
+            500: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Dependencia indisponible */
+            503: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    OfflineController_snapshot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @description Correlación de operación */
+                    "X-Request-Id"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfflineSnapshotDto"];
                 };
             };
             /** @description Identidad inválida */

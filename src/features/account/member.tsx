@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router';
+import { Link, Navigate, Outlet, useLocation } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { api, isApiError, unwrap, type Schemas } from '@/api/client';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Status } from '@/components/ui/status';
 import { useSession, useUserId } from '@/features/auth/session';
 
@@ -77,6 +77,24 @@ function MemberGate({ onSignOut }: { onSignOut: () => Promise<void> }) {
   if (profile.isError) {
     const error = profile.error;
     const code = isApiError(error) ? error.code : '';
+    if (code === 'NETWORK')
+      return (
+        <Centered>
+          <h1>Sin conexión</h1>
+          <Status>
+            No pudimos conectar con Menutina. Si descargaste tu menú, podés
+            leerlo sin conexión.
+          </Status>
+          <div className="actions">
+            <Link className={buttonVariants()} to="/app/sin-conexion">
+              Ver lo descargado
+            </Link>
+            <Button variant="secondary" onClick={() => void profile.refetch()}>
+              Reintentar
+            </Button>
+          </div>
+        </Centered>
+      );
     const message = denied[code];
     return (
       <Centered>

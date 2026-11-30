@@ -86,9 +86,21 @@ const allergens = [
   { code: 'mani', label: 'Maní' },
 ];
 const groups = [{ code: 'pescado', label: 'Pescado' }];
-const ingredients = [
-  { id: 'morron-rojo', name: 'Morrón rojo', available: true },
-];
+const ingredients = {
+  items: [
+    {
+      id: 'morron-rojo',
+      name: 'Morrón rojo',
+      form: 'FRESH',
+      shoppingCategory: 'verduleria',
+      perishability: 'PERISHABLE',
+      available: true,
+      aliases: ['Pimiento rojo'],
+      evidence: { allergens: [], dietClass: 'VEGAN', complete: true, gaps: [] },
+    },
+  ],
+  nextCursor: null,
+};
 const savedPreferences = {
   people: 3,
   diet: 'VEGETARIAN',
@@ -293,8 +305,10 @@ describe('onboarding y preferencias', () => {
       'GET /ingredients': () => [200, ingredients],
     });
     show('/app/onboarding');
-    for (let i = 0; i < 3; i++)
-      fireEvent.click(await screen.findByRole('button', { name: /Siguiente/ }));
+    for (const name of ['Tu hogar', 'Alergias e intolerancias', 'Tus gustos']) {
+      await screen.findByRole('heading', { name });
+      fireEvent.click(screen.getByRole('button', { name: /Siguiente/ }));
+    }
     await screen.findByRole('heading', { name: 'Tu rutina' });
     for (const label of ['Pescado', 'Pollo', 'Cerdo'])
       fireEvent.change(await screen.findByLabelText(label), {
